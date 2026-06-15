@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appliance Hub — July 2026 Content Calendar</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f3;
+      color: #1a1a1a;
+      padding: 32px 24px;
+      min-height: 100vh;
+    }
+
+    .page-header {
+      max-width: 1100px;
+      margin: 0 auto 32px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .page-header p {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    .badge-agency {
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .highlight-bar {
+      background: #faeeda;
+      border: 0.5px solid #ef9f27;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: #633806;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .highlight-bar i { font-size: 16px; flex-shrink: 0; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .cal-header {
+      display: grid;
+      grid-template-columns: 72px repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .cal-header div {
+      font-size: 11px;
+      font-weight: 500;
+      color: #888;
+      text-align: center;
+      padding: 4px 0;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: 72px repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .week-label {
+      grid-column: 1 / -1;
+      font-size: 10px;
+      font-weight: 600;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 0 2px;
+    }
+
+    .row-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: #aaa;
+      display: flex;
+      align-items: flex-start;
+      padding-top: 8px;
+      line-height: 1.3;
+    }
+
+    .day-cell {
+      min-height: 96px;
+      border: 0.5px solid #e0e0dc;
+      border-radius: 8px;
+      padding: 6px;
+      background: #fff;
+    }
+
+    .day-cell.event-day {
+      border: 1.5px solid #ef9f27;
+      background: #fffdf5;
+    }
+
+    .day-num {
+      font-size: 11px;
+      font-weight: 500;
+      color: #bbb;
+      margin-bottom: 5px;
+    }
+
+    .day-cell.event-day .day-num { color: #633806; }
+
+    .tag {
+      font-size: 9px;
+      font-weight: 500;
+      border-radius: 3px;
+      padding: 2px 5px;
+      margin-bottom: 3px;
+      display: block;
+      line-height: 1.5;
+    }
+
+    .tag-awareness { background: #eeedfe; color: #3c3489; }
+    .tag-engagement { background: #e1f5ee; color: #085041; }
+    .tag-conversion { background: #faece7; color: #712b13; }
+    .tag-ad { background: #e6f1fb; color: #0c447c; }
+    .tag-event { background: #faeeda; color: #633806; }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 28px 0 12px;
+      padding-top: 24px;
+      border-top: 0.5px solid #e0e0dc;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+
+    .ad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .ad-card {
+      border: 0.5px solid #e0e0dc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    .ad-layer {
+      font-size: 9px;
+      font-weight: 600;
+      color: #185fa5;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .ad-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .ad-copy {
+      font-size: 10px;
+      color: #666;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .layer-group { margin-bottom: 8px; }
+
+    .layer-group-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .layer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 0.5px solid #e0e0dc;
+      font-size: 11px;
+      color: #aaa;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 16px 12px; }
+      .cal-header, .cal-grid { grid-template-columns: 48px repeat(7, 1fr); font-size: 9px; }
+      .tag { font-size: 8px; padding: 1px 3px; }
+      .day-num { font-size: 10px; }
+      .ad-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 500px) {
+      .cal-header, .cal-grid { grid-template-columns: 36px repeat(7, 1fr); }
+      .day-cell { min-height: 70px; padding: 4px; }
+      .ad-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header container">
+    <div>
+      <h1>Appliance Hub — July 2026</h1>
+      <p>Content calendar & ads plan &nbsp;·&nbsp; Open Weekend: 24–26 July</p>
+    </div>
+    <span class="badge-agency">Sancho® × Appliance Hub</span>
+  </div>
+
+  <div class="container">
+
+    <div class="highlight-bar">
+      <i class="ti ti-calendar-event"></i>
+      <strong>Open Weekend: 24–26 July 2026</strong> &nbsp;·&nbsp;
+      Trade Fair offers all month &nbsp;·&nbsp;
+      BBQ & outdoor season &nbsp;·&nbsp;
+      Air conditioning push &nbsp;·&nbsp;
+      August Shop & Win teaser
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#eeedfe;border:0.5px solid #afa9ec;"></div> Brand awareness</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#e1f5ee;border:0.5px solid #5dcaa5;"></div> Engagement</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#faece7;border:0.5px solid #f0997b;"></div> Conversion</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#faeeda;border:0.5px solid #ef9f27;"></div> Event</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#e6f1fb;border:0.5px solid #85b7eb;"></div> Ad</div>
+    </div>
+
+    <div class="cal-header">
+      <div></div>
+      <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+    </div>
+
+    <div class="cal-grid">
+
+      <div class="week-label">Week 1</div>
+      <div class="row-label">1–6 Jul</div>
+      <div class="day-cell"><div class="day-num">1</div><span class="tag tag-awareness">Static 01 — Open Weekend announce</span><span class="tag tag-ad">Ad 01 live — OW Awareness</span></div>
+      <div class="day-cell"><div class="day-num">2</div><span class="tag tag-ad">Dark Ad 05 — Window Robot</span></div>
+      <div class="day-cell"><div class="day-num">3</div><span class="tag tag-awareness">Reel 02 — BBQ explainer</span></div>
+      <div class="day-cell"><div class="day-num">4</div><span class="tag tag-ad">Dark Ad 06 — Ice Machine</span></div>
+      <div class="day-cell"><div class="day-num">5</div><span class="tag tag-awareness">Static 04 — Corners lifestyle</span></div>
+      <div class="day-cell"><div class="day-num">6</div></div>
+
+      <div class="week-label">Week 2</div>
+      <div class="row-label">7–13 Jul</div>
+      <div class="day-cell"><div class="day-num">7</div><span class="tag tag-conversion">Carousel 01 — Pit Boss range</span><span class="tag tag-ad">Ad 02 — BBQ conversion</span></div>
+      <div class="day-cell"><div class="day-num">8</div><span class="tag tag-ad">Dark Ad 07 — Midea Microwave</span></div>
+      <div class="day-cell"><div class="day-num">9</div><span class="tag tag-conversion">Static 02 — Pit Boss €649</span></div>
+      <div class="day-cell"><div class="day-num">10</div><span class="tag tag-ad">Dark Ad 08 — Retro Fridge</span></div>
+      <div class="day-cell"><div class="day-num">11</div><span class="tag tag-conversion">Carousel 02 — Char-Broil range</span><span class="tag tag-ad">Ad 03 — Outdoor furniture</span></div>
+      <div class="day-cell"><div class="day-num">12</div><span class="tag tag-awareness">Animation 01 — OW countdown</span></div>
+      <div class="day-cell"><div class="day-num">13</div></div>
+
+      <div class="week-label">Week 3</div>
+      <div class="row-label">14–20 Jul</div>
+      <div class="day-cell"><div class="day-num">14</div><span class="tag tag-engagement">Carousel 03 — OW preview</span><span class="tag tag-ad">Ad 04 — Small appliances OW</span></div>
+      <div class="day-cell"><div class="day-num">15</div><span class="tag tag-conversion">Static 03 — Ice Machine €179</span></div>
+      <div class="day-cell"><div class="day-num">16</div><span class="tag tag-awareness">Reel 01 — OW showroom walkthrough</span></div>
+      <div class="day-cell"><div class="day-num">17</div><span class="tag tag-conversion">Static 07 — Rangemaster bundle</span></div>
+      <div class="day-cell"><div class="day-num">18</div><span class="tag tag-awareness">Carousel 04 — Corners furniture</span><span class="tag tag-ad">Ad spend peaks — all campaigns</span></div>
+      <div class="day-cell"><div class="day-num">19</div><span class="tag tag-conversion">Static 05 — Midea Retro Fridge</span></div>
+      <div class="day-cell"><div class="day-num">20</div><span class="tag tag-engagement">Reel 03 — Cecotec demo</span></div>
+
+      <div class="week-label">Week 4 — Open Weekend</div>
+      <div class="row-label">21–27 Jul</div>
+      <div class="day-cell"><div class="day-num">21</div><span class="tag tag-engagement">Static 06 — OW countdown 3 days</span><span class="tag tag-ad">Remarketing ads 09–11 live</span></div>
+      <div class="day-cell"><div class="day-num">22</div><span class="tag tag-conversion">Animation 02 — Offer reel</span></div>
+      <div class="day-cell"><div class="day-num">23</div><span class="tag tag-engagement">Stories / reminder post</span></div>
+      <div class="day-cell event-day"><div class="day-num">24</div><span class="tag tag-event">Open Weekend Day 1</span><span class="tag tag-engagement">Live content — showroom</span></div>
+      <div class="day-cell event-day"><div class="day-num">25</div><span class="tag tag-event">Open Weekend Day 2</span><span class="tag tag-engagement">Live content — showroom</span></div>
+      <div class="day-cell event-day"><div class="day-num">26</div><span class="tag tag-event">Open Weekend Day 3</span><span class="tag tag-awareness">Reel 04 — OW recap filmed</span></div>
+      <div class="day-cell"><div class="day-num">27</div><span class="tag tag-awareness">Static 08 — OW thank you</span></div>
+
+      <div class="week-label">Week 5</div>
+      <div class="row-label">28–31 Jul</div>
+      <div class="day-cell"><div class="day-num">28</div><span class="tag tag-awareness">Reel 04 — OW recap published</span></div>
+      <div class="day-cell"><div class="day-num">29</div><span class="tag tag-ad">Dark ads continue — Aug prep</span></div>
+      <div class="day-cell"><div class="day-num">30</div></div>
+      <div class="day-cell"><div class="day-num">31</div><span class="tag tag-conversion">Teaser — August Shop & Win</span></div>
+      <div class="day-cell"></div>
+      <div class="day-cell"></div>
+      <div class="day-cell"></div>
+
+    </div>
+
+    <div class="section-title">Ad layers running in parallel</div>
+    <p class="section-sub">Four layers running simultaneously throughout July, each with a distinct objective and audience.</p>
+
+    <div class="layer-group">
+      <div class="layer-group-title"><div class="layer-dot" style="background:#378add;"></div> Layer 1 — Open Weekend campaign (1–26 Jul, peak spend 18–26 Jul)</div>
+      <div class="ad-grid">
+        <div class="ad-card"><div class="ad-layer">Awareness</div><div class="ad-name">Open Weekend announce</div><div class="ad-copy">"Our biggest weekend of the year. Exclusive offers on Pit Boss, Char-Broil, Corners, Midea and more. 24–26 July."</div></div>
+        <div class="ad-card"><div class="ad-layer">Conversion</div><div class="ad-name">BBQ — Pit Boss Navigator</div><div class="ad-copy">"Still thinking about that smoker? €649 this Open Weekend only."</div></div>
+        <div class="ad-card"><div class="ad-layer">Conversion</div><div class="ad-name">Outdoor furniture</div><div class="ad-copy">"Up to 40% off outdoor furniture. In store only — this weekend."</div></div>
+        <div class="ad-card"><div class="ad-layer">Conversion</div><div class="ad-name">Small appliances OW</div><div class="ad-copy">"Summer upgrades. Open Weekend prices. Shop in store or online."</div></div>
+      </div>
+    </div>
+
+    <div class="layer-group">
+      <div class="layer-group-title"><div class="layer-dot" style="background:#1d9e75;"></div> Layer 2 — Always-on dark ads (all month, separate from brand content)</div>
+      <div class="ad-grid">
+        <div class="ad-card"><div class="ad-layer">Dark Ad</div><div class="ad-name">Cecotec Window Robot</div><div class="ad-copy">"Clean windows without the ladder. €279. Free delivery."</div></div>
+        <div class="ad-card"><div class="ad-layer">Dark Ad</div><div class="ad-name">Cecotec Ice Making Machine</div><div class="ad-copy">"Ice on demand this summer. €179. Order online."</div></div>
+        <div class="ad-card"><div class="ad-layer">Dark Ad</div><div class="ad-name">Midea Microwave 20L</div><div class="ad-copy">"€59. Does everything a microwave should. Nothing it shouldn't."</div></div>
+        <div class="ad-card"><div class="ad-layer">Dark Ad</div><div class="ad-name">Midea Retro Fridge</div><div class="ad-copy">"A fridge that actually looks good. €149."</div></div>
+      </div>
+    </div>
+
+    <div class="layer-group">
+      <div class="layer-group-title"><div class="layer-dot" style="background:#d85a30;"></div> Layer 3 — Remarketing (all month, targeting site visitors)</div>
+      <div class="ad-grid">
+        <div class="ad-card"><div class="ad-layer">Remarketing</div><div class="ad-name">BBQ section visitors</div><div class="ad-copy">"Still thinking about that smoker? It's on sale this weekend."</div></div>
+        <div class="ad-card"><div class="ad-layer">Remarketing</div><div class="ad-name">Furniture section visitors</div><div class="ad-copy">"That outdoor set you were looking at. Now up to 40% off."</div></div>
+        <div class="ad-card"><div class="ad-layer">Remarketing</div><div class="ad-name">General site visitors</div><div class="ad-copy">"You browsed. We noticed. Open Weekend offers are live now."</div></div>
+      </div>
+    </div>
+
+    <div class="layer-group">
+      <div class="layer-group-title"><div class="layer-dot" style="background:#888780;"></div> Layer 4 — Google Search (all month, high-intent capture)</div>
+      <div class="ad-grid">
+        <div class="ad-card"><div class="ad-layer">Google Search</div><div class="ad-name">BBQ & smokers Malta</div><div class="ad-copy">High-intent capture — all month</div></div>
+        <div class="ad-card"><div class="ad-layer">Google Search</div><div class="ad-name">Outdoor furniture Malta</div><div class="ad-copy">High-intent capture — all month</div></div>
+        <div class="ad-card"><div class="ad-layer">Google Search</div><div class="ad-name">Small appliances / delivery</div><div class="ad-copy">Always-on — all month</div></div>
+        <div class="ad-card"><div class="ad-layer">Google Search</div><div class="ad-name">Air conditioning Malta</div><div class="ad-copy">Seasonal peak — all month</div></div>
+      </div>
+    </div>
+
+    <div class="section-title">Content deliverables summary</div>
+    <div class="ad-grid" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));">
+      <div class="ad-card" style="border-left: 3px solid #534ab7;">
+        <div class="ad-name" style="font-size:22px; color:#534ab7;">8</div>
+        <div class="ad-layer" style="color:#534ab7;">Static posts</div>
+        <div class="ad-copy">Designed social statics across all 3 pillars</div>
+      </div>
+      <div class="ad-card" style="border-left: 3px solid #0f6e56;">
+        <div class="ad-name" style="font-size:22px; color:#0f6e56;">4</div>
+        <div class="ad-layer" style="color:#0f6e56;">Carousels</div>
+        <div class="ad-copy">4 images each — Pit Boss, Char-Broil, OW preview, Corners</div>
+      </div>
+      <div class="ad-card" style="border-left: 3px solid #993c1d;">
+        <div class="ad-name" style="font-size:22px; color:#993c1d;">2</div>
+        <div class="ad-layer" style="color:#993c1d;">Animations</div>
+        <div class="ad-copy">OW countdown + offer reel</div>
+      </div>
+      <div class="ad-card" style="border-left: 3px solid #185fa5;">
+        <div class="ad-name" style="font-size:22px; color:#185fa5;">4</div>
+        <div class="ad-layer" style="color:#185fa5;">Filmed reels</div>
+        <div class="ad-copy">OW walkthrough, BBQ explainer, Cecotec demo, OW recap</div>
+      </div>
+      <div class="ad-card" style="border-left: 3px solid #ba7517;">
+        <div class="ad-name" style="font-size:22px; color:#ba7517;">15</div>
+        <div class="ad-layer" style="color:#ba7517;">Ad creatives</div>
+        <div class="ad-copy">Across 4 layers — OW, dark ads, remarketing, Google</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Sancho® × Appliance Hub &nbsp;·&nbsp; July 2026 Strategy</span>
+      <span>appliancehub.mt</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
